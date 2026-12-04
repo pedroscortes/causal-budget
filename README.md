@@ -23,3 +23,4 @@ Requirements: Python 3.10 or later with the packages in `requirements.txt`; R fo
 networks (`scripts/rds2txt.R`). Runs use several processes; set a memory cap of about 8 GB for the longer ones.
 
 In the article, `tables/table1_test.tex` is Table 2 and `tables/table2_benchmark_cuts.tex` is Table 1.
+Figure 1 (the running example and the budget law) is `python3 scripts/make_fig_mechanism.py` (seconds; no simulation).
