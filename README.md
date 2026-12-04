@@ -21,3 +21,5 @@ projection against a multi-start optimiser is `python3 scripts/check_keff_f4.py 
 
 Requirements: Python 3.10 or later with the packages in `requirements.txt`; R for converting the four Gaussian
 networks (`scripts/rds2txt.R`). Runs use several processes; set a memory cap of about 8 GB for the longer ones.
+
+In the article, `tables/table1_test.tex` is Table 2 and `tables/table2_benchmark_cuts.tex` is Table 1.

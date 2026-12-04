@@ -40,10 +40,9 @@ def build(edges, d, w):
 
 # ---------------------------------------------------------------- constants of the rule
 def log_M(d):
-    """log M_d = sup_{t >= 2d} log M_t ; the supremum is attained at t = 2d."""
-    ts = np.unique(np.concatenate([np.arange(2 * d, 4000), np.logspace(np.log10(4000), 12, 4000)]))
-    v = ts * d / 4 * (np.log(ts) - 1) + multigammaln(ts / 4, d) - multigammaln(ts / 2, d)
-    return float(v.max())
+    """log M_d = sup_{t >= 2d} log M_t. M_t decreases in t for t >= 2d, so the supremum is the closed form at t = 2d."""
+    t = 2 * d
+    return float(t * d / 4 * (np.log(t) - 1) + multigammaln(t / 4, d) - multigammaln(t / 2, d))
 
 
 def grid_times(d, R):
