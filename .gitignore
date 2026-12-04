@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+raw/
+results/
+figures/
+tables/
+bnlearn/
