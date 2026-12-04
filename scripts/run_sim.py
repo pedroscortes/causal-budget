@@ -6,7 +6,7 @@
   python3 scripts/run_sim.py fig1_shared, fig2_shared   the same with the shared-scale cut sampler (used for the plotted rows)
 
 Run under: systemd-run --user --scope -p MemoryMax=8G python3 scripts/run_sim.py <part>
-CUTLAW_QUICK=1 runs a short timing run (small sizes, separate seeds) and prints wall times only.
+CAUSAL_BUDGET_QUICK=1 runs a short timing run (small sizes, separate seeds) and prints wall times only.
 Writes raw/<part>.npz (fig1, fig2) or results/table1_raw.json. Analysis and figures: analyse.py.
 """
 import os
@@ -18,12 +18,12 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-from cutlaw.sim import (fan, build, sigma_from, K_anc, project_anc, run_grid_rule, draw_is,  # noqa: E402
+from causal_budget.sim import (fan, build, sigma_from, K_anc, project_anc, run_grid_rule, draw_is,  # noqa: E402
                      grid_times, beta_grid, ALPHA)
-from cutlaw.claims import K_dir, K_tau  # noqa: E402
+from causal_budget.claims import K_dir, K_tau  # noqa: E402
 
-PILOT = os.environ.get('CUTLAW_QUICK') == '1'
-WORKERS = int(os.environ.get('CUTLAW_WORKERS', 16))
+PILOT = os.environ.get('CAUSAL_BUDGET_QUICK') == '1'
+WORKERS = int(os.environ.get('CAUSAL_BUDGET_WORKERS', 16))
 OUT = os.path.join(HERE, 'results')
 RAW = os.path.join(HERE, 'raw')        # large per-draw outputs, regenerable from the seeds; not committed
 SEED0 = 90_000 if PILOT else 0          # quick-run seeds are disjoint from the main seeds

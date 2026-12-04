@@ -6,14 +6,14 @@ Importance sampling with two defensive components (p/q <= 5), whole-grid ESS rul
 exponent slopes with a fixed log power, log-factor check.
 
 Run: systemd-run --user --scope -p MemoryMax=8G python3 scripts/tails_claims.py
-CUTLAW_QUICK=1 runs a short timing run (small N per family) and prints timings only.
+CAUSAL_BUDGET_QUICK=1 runs a short timing run (small N per family) and prints timings only.
 """
 import sys, os, time, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from multiprocessing import Pool
-from cutlaw.separation import K_anc, min_cut, minimum_cuts, GAMMA, LOG2PI, _logg
-from cutlaw.claims import K_dir, K_tau
+from causal_budget.separation import K_anc, min_cut, minimum_cuts, GAMMA, LOG2PI, _logg
+from causal_budget.claims import K_dir, K_tau
 
 EPS_P = np.logspace(-8, -4, 9)        # primary exponent range
 EPS_S = np.logspace(-10, -6, 9)       # secondary exponent range
@@ -231,7 +231,7 @@ def analyse(x, wt, N, a_pred, m_pred, rng, fail_mass=0.0):
 
 def main():
     t0 = time.time()
-    pilot = os.environ.get('CUTLAW_QUICK') == '1'
+    pilot = os.environ.get('CAUSAL_BUDGET_QUICK') == '1'
     jobs = []
     for k, (name, fam) in enumerate(FAMILIES.items()):
         N = 20_000 if pilot else NDRAW[fam[0]]
@@ -239,7 +239,7 @@ def main():
         for s in range(0, N, part):
             jobs.append((name, min(part, N - s), (40_000 if pilot else 60_000) + 1000 * k + s // part))
     tj = {}
-    with Pool(int(os.environ.get('CUTLAW_WORKERS', 12))) as pool:
+    with Pool(int(os.environ.get('CAUSAL_BUDGET_WORKERS', 12))) as pool:
         parts = []
         for r in pool.imap_unordered(run, jobs):
             parts.append(r)

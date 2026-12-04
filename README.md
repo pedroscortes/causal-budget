@@ -1,10 +1,10 @@
-# cutlaw
+# causal-budget
 
-`cutlaw` computes, for linear Gaussian structural equation models with equal error variances, the exact
+`causal-budget` computes, for linear Gaussian structural equation models with equal error variances, the exact
 Kullback-Leibler separation between the data law and the laws under which a causal claim fails: that i is an
-ancestor of j (`cutlaw.separation.K_anc`), that the edge between i and j points from i to j (`cutlaw.claims.K_dir`),
+ancestor of j (`causal_budget.separation.K_anc`), that the edge between i and j points from i to j (`causal_budget.claims.K_dir`),
 both by a dynamic programme over predecessor sets, and that the total effect of i on j is nonzero
-(`cutlaw.claims.K_tau`, a feasible projection that gives an upper bound). `cutlaw.sim` adds the sequential
+(`causal_budget.claims.K_tau`, a feasible projection that gives an upper bound). `causal_budget.sim` adds the sequential
 generalized likelihood ratio rule on a doubling grid with exact Wishart increments, the importance samplers used to
 estimate small tail probabilities, and the minimum directed edge cut between two vertices.
 

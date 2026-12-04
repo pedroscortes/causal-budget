@@ -6,8 +6,8 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cutlaw.separation import K_anc, sigma_from  # noqa: E402
-from cutlaw.claims import K_dir  # noqa: E402
+from causal_budget.separation import K_anc, sigma_from  # noqa: E402
+from causal_budget.claims import K_dir  # noqa: E402
 
 
 def _resvar(S, k, preds):

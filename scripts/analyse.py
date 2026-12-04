@@ -13,7 +13,7 @@ from scipy.stats import beta as beta_dist
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
-from cutlaw.sim import grid_times, beta_grid, kl_bern, bound_grid, poisson_boot, tail_and_ess, ALPHA  # noqa
+from causal_budget.sim import grid_times, beta_grid, kl_bern, bound_grid, poisson_boot, tail_and_ess, ALPHA  # noqa
 
 RAW, RES = os.path.join(HERE, 'raw'), os.path.join(HERE, 'results')
 FIG, TAB = os.path.join(HERE, 'figures'), os.path.join(HERE, 'tables')

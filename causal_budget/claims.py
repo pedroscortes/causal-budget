@@ -1,6 +1,6 @@
 """Exact separations for the edge-direction and total-effect claims.
 
-Conventions as in cutlaw.separation: X = M X + e, M[child, parent], e ~ N(0, I), the common noise
+Conventions as in causal_budget.separation: X = M X + e, M[child, parent], e ~ N(0, I), the common noise
 variance free in every rival model. Sigma = L L^T has det 1.
 
 K_dir(M, i, j): claim "the edge between i and j points i -> j". Rival set: equal-variance

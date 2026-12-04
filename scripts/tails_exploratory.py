@@ -13,7 +13,7 @@ import sys, os, time, json
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
 from multiprocessing import Pool
-from cutlaw.separation import (K_anc, K_anc_mp, draw_weights, draw_cutmix, min_cut, minimum_cuts, paths_count,
+from causal_budget.separation import (K_anc, K_anc_mp, draw_weights, draw_cutmix, min_cut, minimum_cuts, paths_count,
                       minimal_cuts)
 
 EPS = np.logspace(-8, -4, 9)          # primary fit range for P(K < eps)
@@ -117,7 +117,7 @@ def run_er(args):
 
 
 def draw_lw_present(w, masks):
-    from cutlaw.separation import GAMMA
+    from causal_budget.separation import GAMMA
     phi = np.exp(-w ** 2 / 2) / np.sqrt(2 * np.pi)
     aw = np.where(masks, np.abs(w), 0.5)
     h = np.where(aw <= 1, GAMMA / 2 * aw ** (GAMMA - 1), 0.0)
@@ -155,7 +155,7 @@ def fit(x, lw, N, eps, rng, minev=30):
 
 def main():
     t0 = time.time()
-    nn = int(os.environ.get('CUTLAW_N', 1_000_000))
+    nn = int(os.environ.get('CAUSAL_BUDGET_N', 1_000_000))
     specs = []   # (name, N, IS, unequal)
     for name in FAMILIES:
         c = min_cut(FAMILIES[name][3], *FAMILIES[name][:3])
@@ -172,7 +172,7 @@ def main():
     erjobs = [(5, nn // 4, 7000 + q, 1) for q in range(4)] + \
              [(6, nn // 4, 7100 + q, 1) for q in range(4)] + \
              [(6, nn // 4, 7200 + q, 3) for q in range(4)]
-    with Pool(int(os.environ.get('CUTLAW_WORKERS', 10))) as pool:
+    with Pool(int(os.environ.get('CAUSAL_BUDGET_WORKERS', 10))) as pool:
         er_async = pool.map_async(run_er, erjobs)
         parts = pool.map(run_fixed, jobs)
         erparts = er_async.get()

@@ -1,7 +1,7 @@
 """Shared code for the simulations.
 
-Uses the exact separations of cutlaw.separation (K_anc, condvars, minimum cuts) and
-cutlaw.claims (K_dir, K_tau). Adds:
+Uses the exact separations of causal_budget.separation (K_anc, condvars, minimum cuts) and
+causal_budget.claims (K_dir, K_tau). Adds:
   - K_anc_S: the ancestry separation of an arbitrary covariance S (no det S = 1 normalisation),
     the statistic of the GLR rule, with an optional argmin order;
   - project_anc: the KL projection of N(0, Sigma) onto H_anc (a law on the boundary of H_anc);

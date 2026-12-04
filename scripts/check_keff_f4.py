@@ -3,8 +3,8 @@
 import sys, itertools, numpy as np
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from cutlaw.separation import sigma_from, condvars
-from cutlaw.claims import K_tau, Ktau_order_slsqp, total_effect, K_anc
+from causal_budget.separation import sigma_from, condvars
+from causal_budget.claims import K_tau, Ktau_order_slsqp, total_effect, K_anc
 d, i, j = 6, 0, 5
 edges = [(0, a) for a in range(1, 5)] + [(a, 5) for a in range(1, 5)] + [(0, 5)]
 rng = np.random.default_rng(20261204)
